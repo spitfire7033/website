@@ -9,56 +9,116 @@ PROJECTS = {
             "url": "https://katerinafrydryskova.cz",
             "image": "assets/img/katerina-frydryskova.jpg",
             "image_width": 1024,
-            "image_height": 408,
+            "image_height": 510,
             "icon": "fa-solid fa-leaf",
+            "palette": ["#C17B5C", "#F6EFE9", "#8A5A44", "#3B3735"],
             "cs": {
                 "status_label": "Dokončeno",
-                "title": "Webová stránka katerinafrydryskova.cz",
+                "eyebrow": "Terapie • Zdraví • Wellbeing",
+                "title": "katerinafrydryskova.cz",
                 "description": (
-                    "Spolupráce na návrhu a realizaci profesionálního webu pro Mgr. Kateřinu Frydryškovou – "
-                    "terapeutku vztahu k jídlu, tělu a sobě. Web klade důraz na klidný vizuální styl, "
-                    "přehlednou prezentaci služeb, rychlé načítání a bezproblémové zobrazení na mobilu."
+                    "Web pro Mgr. Kateřinu Frydryškovou – terapeutku vztahu k jídlu, tělu a sobě. "
+                    "Klidný vizuální styl s teplou terakotovou paletou, přehlednou prezentací služeb, "
+                    "rychlým načítáním a bezproblémovým zobrazením na mobilu."
                 ),
+                "highlights": [
+                    {"icon": "fa-solid fa-spa", "text": "Klidná, důvěryhodná atmosféra"},
+                    {"icon": "fa-solid fa-route", "text": "Jasná cesta od úvodu ke kontaktu"},
+                    {"icon": "fa-solid fa-gauge-high", "text": "Rychlý, responzivní a SEO-ready"},
+                ],
+                "palette_label": "Barevná paleta",
                 "tags": ["Klientský web", "Responzivní design", "SEO"],
-                "cta_label": "Navštívit web",
+                "cta_label": "Chci podobný web",
+                "visit_label": "Navštívit web",
             },
             "en": {
                 "status_label": "Live",
-                "title": "Website katerinafrydryskova.cz",
+                "eyebrow": "Therapy • Health • Wellbeing",
+                "title": "katerinafrydryskova.cz",
                 "description": (
-                    "Collaboration on the design and build of a professional website for Mgr. Kateřina Frydryšková – "
-                    "a therapist specializing in relationships with food, body, and self. Designed for calm visual clarity, "
-                    "trustworthy service presentation, fast loading, and mobile usability."
+                    "Website for Mgr. Kateřina Frydryšková – a therapist specializing in the relationship with food, "
+                    "body, and self. A calm visual style with a warm terracotta palette, clear service presentation, "
+                    "fast loading, and flawless mobile behavior."
                 ),
+                "highlights": [
+                    {"icon": "fa-solid fa-spa", "text": "Calm, trustworthy atmosphere"},
+                    {"icon": "fa-solid fa-route", "text": "Clear path from intro to contact"},
+                    {"icon": "fa-solid fa-gauge-high", "text": "Fast, responsive and SEO-ready"},
+                ],
+                "palette_label": "Colour palette",
                 "tags": ["Client Website", "Responsive Design", "SEO"],
-                "cta_label": "Visit Website",
+                "cta_label": "Request a Similar Site",
+                "visit_label": "Visit Website",
             },
         },
         {
-            "slug": "upcoming-client",
-            "status": "in_progress",
-            "domain": "client-project.cz",
+            "slug": "stachova",
+            "status": "preview",
+            "domain": "janastach.cz",
             "url": None,
-            "icon": "fa-solid fa-code",
+            "image": "assets/img/jana-stachova.jpg",
+            "image_width": 1024,
+            "image_height": 576,
+            "icon": "fa-solid fa-camera-retro",
+            "palette": ["#F6F2EC", "#1E1D1B", "#9A846E", "#6E675F"],
             "cs": {
-                "status_label": "Právě vzniká",
-                "title": "Nový klientský web (Připravujeme)",
+                "status_label": "Před spuštěním",
+                "eyebrow": "Fotografie • Portfolio • Praha",
+                "title": "Jana Stachová – Fotografie",
                 "description": (
-                    "Momentálně pracuji na novém webovém projektu na míru. "
-                    "Po dokončení a spuštění zde přibude kompletní ukázka včetně popisu řešení a odkazu na živý web."
+                    "Elegantní editorial portfolio pro pražskou fotografku s více než 25 lety praxe. "
+                    "Sazba v patkovém písmu Cormorant Garamond, velkorysý prostor pro fotografie a minimum "
+                    "rušivých prvků – aby mluvily snímky, ne web."
                 ),
-                "tags": ["Klientský web", "Web na míru", "V přípravě"],
+                "highlights": [
+                    {"icon": "fa-solid fa-images", "text": "Portfolio v 8 kategoriích s editorial mřížkou"},
+                    {"icon": "fa-solid fa-expand", "text": "Prolínající se úvod a celoobrazovkový prohlížeč"},
+                    {"icon": "fa-solid fa-gift", "text": "Ceník, dárkové poukazy a kalendář Lesataj"},
+                ],
+                "palette_label": "Barevná paleta",
+                "tags": ["Portfolio", "Editorial design", "Galerie", "Lightbox"],
                 "cta_label": "Chci podobný web",
             },
             "en": {
-                "status_label": "In Progress",
-                "title": "New Client Website (In Development)",
+                "status_label": "Pre-launch",
+                "eyebrow": "Photography • Portfolio • Prague",
+                "title": "Jana Stachová – Photography",
                 "description": (
-                    "Currently building a new custom website for a client. "
-                    "A full showcase with project details and the live link will be published here upon launch."
+                    "An elegant editorial portfolio for a Prague photographer with over 25 years of experience. "
+                    "Set in Cormorant Garamond serif type, with generous room for photographs and as few "
+                    "distractions as possible – so the images speak, not the website."
                 ),
-                "tags": ["Client Website", "Custom Build", "In Progress"],
+                "highlights": [
+                    {"icon": "fa-solid fa-images", "text": "8-category portfolio with an editorial grid"},
+                    {"icon": "fa-solid fa-expand", "text": "Crossfading intro and full-screen lightbox"},
+                    {"icon": "fa-solid fa-gift", "text": "Pricing, gift vouchers and the Lesataj calendar"},
+                ],
+                "palette_label": "Colour palette",
+                "tags": ["Portfolio", "Editorial Design", "Gallery", "Lightbox"],
                 "cta_label": "Request a Similar Site",
+            },
+        },
+        {
+            "slug": "next-client",
+            "status": "next",
+            "icon": "fa-solid fa-code",
+            "cs": {
+                "status_label": "Volné kapacity",
+                "title": "Další místo v portfoliu je volné",
+                "description": (
+                    "Momentálně přijímám nové projekty. Pošlete mi pár vět o tom, co potřebujete, "
+                    "a ozvu se s návrhem řešení."
+                ),
+                "cta_label": "Napsat mi",
+            },
+            "en": {
+                "status_label": "Available",
+                "title": "The next spot in the portfolio is open",
+                "description": (
+                    "I'm currently taking on new projects. Send me a few lines about what you need "
+                    "and I'll get back to you with a proposed approach."
+                ),
+                "cta_label": "Get in touch",
             },
         },
     ],
