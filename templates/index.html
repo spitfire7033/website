@@ -57,10 +57,12 @@
                 "alternateName": "Alfons Walker",
                 "url": "https://alfonswalker.com/",
                 "logo": "https://alfonswalker.com/static/assets/img/brand/logo-mark.png",
-                "jobTitle": "{{ 'Independent Web Developer' if lang == 'en' else 'Nezávislý webový vývojář' }}",
+                "jobTitle": "{{ 'Independent Web Developer & IT/AI Consultant' if lang == 'en' else 'Nezávislý webový vývojář a IT & AI konzultant' }}",
                 "knowsAbout": [
                     "Web Development",
                     "Custom Software",
+                    "IT Consulting",
+                    "AI Consulting",
                     "Cybersecurity",
                     "Python",
                     "Flask",
@@ -87,7 +89,7 @@
             {
                 "@type": "ProfessionalService",
                 "@id": "https://alfonswalker.com/#service",
-                "name": "Alfons Walker – Web Development",
+                "name": "Alfons Walker – Web Development, IT & AI Consulting",
                 "url": "https://alfonswalker.com/",
                 "provider": { "@id": "https://alfonswalker.com/#person" },
                 "areaServed": "CZ",
@@ -98,6 +100,14 @@
                 "@id": "https://alfonswalker.com/#project-frydryskova",
                 "name": "katerinafrydryskova.cz",
                 "url": "https://katerinafrydryskova.cz/",
+                "contributor": { "@id": "https://alfonswalker.com/#person" },
+                "inLanguage": "cs"
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://alfonswalker.com/#project-stachova",
+                "name": "janastach.cz",
+                "url": "https://janastach.cz/",
                 "contributor": { "@id": "https://alfonswalker.com/#person" },
                 "inLanguage": "cs"
             }
@@ -119,7 +129,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ static_asset('css/style.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous">
 </head>
 
@@ -165,9 +175,16 @@
     <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
 
     <!-- Hero Section -->
-    <header class="hero-section text-white text-center">
+    <header id="heroHeader" class="hero-section text-white text-center">
+        <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-spotlight" aria-hidden="true"></div>
         <div class="hero-content container">
-            <img src="{{ static_asset('assets/img/brand/logo-horizontal.png') }}" width="1645" height="612" alt="Alfons Walker" class="hero-logo mb-4" fetchpriority="high">
+            <div class="hero-status-pill mb-4">
+                <span class="hero-status-dot" aria-hidden="true"></span>
+                <span>{{ 'Prague • Available for projects & consulting' if lang == 'en' else 'Praha • Volné kapacity pro projekty i konzultace' }}</span>
+            </div>
+            <img src="{{ static_asset('assets/img/brand/logo-horizontal.png') }}" width="1645" height="612" alt="Alfons Walker" class="hero-logo mb-4" id="heroLogo" fetchpriority="high">
             <h1 class="visually-hidden hero-title">Alfons Zac Walker</h1>
             <p class="lead fs-5 hero-subtitle mb-3">{{ page.hero.subtitle }}</p>
             <p class="hero-lead mx-auto mb-4">{{ page.hero.lead }}</p>
@@ -192,7 +209,7 @@
                 <h2 class="text-center">{{ page.services.title }}</h2>
                 <div class="row g-3 g-lg-4">
                     {% for service in page.services.cards %}
-                    <div class="col-lg-4">
+                    <div class="col-md-6">
                         <div class="card h-100 service-card">
                             <div class="card-body">
                                 <div class="service-card-header d-flex align-items-center gap-3 mb-2">
@@ -242,10 +259,145 @@
                                         <span class="status-dot" aria-hidden="true"></span>{{ p.status_label }}
                                     </span>
                                 </div>
-                                {% if item.url %}
-                                <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="browser-canvas browser-canvas--image browser-canvas--link" aria-label="{{ p.visit_label }}: {{ item.domain }}">
+                                {% if item.slug == 'frydryskova' %}
+                                <!-- Live coded mini-website: katerinafrydryskova.cz -->
+                                <div class="browser-canvas browser-canvas--live" style="--preview-bg: {{ item.preview_bg }};">
+                                    <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="mini-site-link-cover" aria-label="{{ p.visit_label }}: {{ item.domain }}"></a>
+                                    <div class="mini-site mini-fry" aria-hidden="true">
+                                        <div class="mini-fry-header">
+                                            <span class="mini-fry-brand">MGR. KATEŘINA FRYDRYŠKOVÁ</span>
+                                            <div class="mini-fry-nav">
+                                                <span class="is-active">Úvod</span>
+                                                <span>Témata</span>
+                                                <span>Krok za krokem</span>
+                                                <span>O mně</span>
+                                                <span>O jídle a těle</span>
+                                                <span>Kontakt</span>
+                                            </div>
+                                            <span class="mini-fry-header-cta">Projekt PAUZA →</span>
+                                        </div>
+
+                                        <div class="mini-fry-hero">
+                                            <img src="{{ static_asset('assets/img/previews/frydryskova-hero.webp') }}"
+                                                 width="640" height="427" alt="" class="mini-fry-bg" loading="lazy" decoding="async">
+                                            <div class="mini-fry-scrim"></div>
+                                            <div class="mini-fry-hero-content">
+                                                <div class="mini-fry-kicker">ZDRAVÍ / ROVNOVÁHA / LEPŠÍ VY</div>
+                                                <div class="mini-fry-title">Klid v jídle.<br>Mír s vlastním tělem.</div>
+                                                <p class="mini-fry-desc">
+                                                    Pomáhám ženám najít dlouhodobou spokojenost se svým tělem.
+                                                    Věčné myšlenky na to, co všechno by mohlo být hezčí, menší,
+                                                    pevnější a tak nějak celkově přitažlivější.
+                                                </p>
+                                                <span class="mini-fry-btn">Domluvit sezení →</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="mini-fry-strip">
+                                            <div class="mini-fry-feature">
+                                                <span class="mini-fry-f-icon"><i class="fa-regular fa-user"></i></span>
+                                                <div class="mini-fry-f-copy">
+                                                    <strong>Individuální přístup</strong>
+                                                    <span>Každá žena je jedinečná</span>
+                                                </div>
+                                            </div>
+                                            <div class="mini-fry-feature">
+                                                <span class="mini-fry-f-icon"><i class="fa-solid fa-leaf"></i></span>
+                                                <div class="mini-fry-f-copy">
+                                                    <strong>Nedietní směr</strong>
+                                                    <span>Dlouhodobé výsledky</span>
+                                                </div>
+                                            </div>
+                                            <div class="mini-fry-feature">
+                                                <span class="mini-fry-f-icon"><i class="fa-regular fa-heart"></i></span>
+                                                <div class="mini-fry-f-copy">
+                                                    <strong>Zdravý vztah k jídlu</strong>
+                                                    <span>Bez výčitek a extrémů</span>
+                                                </div>
+                                            </div>
+                                            <div class="mini-fry-feature">
+                                                <span class="mini-fry-f-icon"><i class="fa-solid fa-spa"></i></span>
+                                                <div class="mini-fry-f-copy">
+                                                    <strong>Laskavost k sobě</strong>
+                                                    <span>Důvěra ve vlastní tělo</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="browser-visit" aria-hidden="true">
+                                        {{ p.visit_label }} <i class="fa-solid fa-arrow-up-right-from-square ms-2"></i>
+                                    </span>
+                                </div>
+
+                                {% elif item.slug == 'stachova' %}
+                                <!-- Live coded mini-website: janastach.cz -->
+                                <div class="browser-canvas browser-canvas--live" style="--preview-bg: {{ item.preview_bg }};" data-mini-gallery>
+                                    <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="mini-site-link-cover" aria-label="{{ p.visit_label }}: {{ item.domain }}"></a>
+                                    <div class="mini-site mini-jana">
+                                        <div class="mini-jana-header" aria-hidden="true">
+                                            <span class="mini-jana-brand">JANA STACHOVÁ <span>Fotografka</span></span>
+                                            <div class="mini-jana-nav">
+                                                <span>Portfolio</span>
+                                                <span>O mně</span>
+                                                <span>Info</span>
+                                                <span>Kontakt</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="mini-jana-hero">
+                                            <div class="mini-jana-visual">
+                                                <div class="mini-jana-frame" aria-hidden="true">
+                                                    <div class="mini-jana-slide is-active">
+                                                        <img src="{{ static_asset('assets/img/previews/janastach-1.webp') }}" width="380" height="570" alt="" loading="lazy" decoding="async">
+                                                    </div>
+                                                    <div class="mini-jana-slide">
+                                                        <img src="{{ static_asset('assets/img/previews/janastach-2.webp') }}" width="380" height="570" alt="" loading="lazy" decoding="async">
+                                                    </div>
+                                                    <div class="mini-jana-slide">
+                                                        <img src="{{ static_asset('assets/img/previews/janastach-3.webp') }}" width="380" height="570" alt="" loading="lazy" decoding="async">
+                                                    </div>
+                                                    <div class="mini-jana-slide">
+                                                        <img src="{{ static_asset('assets/img/previews/janastach-4.webp') }}" width="380" height="456" alt="" loading="lazy" decoding="async">
+                                                    </div>
+                                                </div>
+                                                <div class="mini-jana-dots" role="group" aria-label="{{ 'Preview slides' if lang == 'en' else 'Náhled fotografií' }}">
+                                                    <button type="button" class="mini-jana-dot is-active" aria-label="1" aria-pressed="true"></button>
+                                                    <button type="button" class="mini-jana-dot" aria-label="2" aria-pressed="false"></button>
+                                                    <button type="button" class="mini-jana-dot" aria-label="3" aria-pressed="false"></button>
+                                                    <button type="button" class="mini-jana-dot" aria-label="4" aria-pressed="false"></button>
+                                                </div>
+                                            </div>
+
+                                            <div class="mini-jana-copy" aria-hidden="true">
+                                                <span class="mini-jana-tag">PORTFOLIO • PRAHA</span>
+                                                <div class="mini-jana-motto">
+                                                    Fotografie je pro mne
+                                                    <em>řečí beze slov.</em>
+                                                    <span class="mini-jana-motto-sub">Záleží na tom, kdo se dívá.</span>
+                                                </div>
+                                                <div class="mini-jana-rule"></div>
+                                                <p class="mini-jana-lead">
+                                                    Fotografií jsem obklopena od dětství – první snímky jsem vyvolávala
+                                                    s tátou v temné komoře. Dnes se po více než 25 letech praxe věnuji
+                                                    hlavně ateliérovému portrétu a ke každému setkání přistupuji jako k jedinečnému.
+                                                </p>
+                                                <div class="mini-jana-actions">
+                                                    <span class="mini-jana-btn mini-jana-btn--primary">Portfolio →</span>
+                                                    <span class="mini-jana-btn mini-jana-btn--ghost">Více o mně ↓</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="browser-visit" aria-hidden="true">
+                                        {{ p.visit_label }} <i class="fa-solid fa-arrow-up-right-from-square ms-2"></i>
+                                    </span>
+                                </div>
+
                                 {% else %}
-                                <div class="browser-canvas browser-canvas--image">
+                                {% if item.url %}
+                                <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="browser-canvas browser-canvas--image browser-canvas--link" style="--preview-bg: {{ item.preview_bg }};" aria-label="{{ p.visit_label }}: {{ item.domain }}">
+                                {% else %}
+                                <div class="browser-canvas browser-canvas--image" style="--preview-bg: {{ item.preview_bg }};">
                                 {% endif %}
                                     <img src="{{ static_asset(item.image) }}"
                                          width="{{ item.image_width }}"
@@ -263,6 +415,7 @@
                                 </a>
                                 {% else %}
                                 </div>
+                                {% endif %}
                                 {% endif %}
                             </div>
 
@@ -299,7 +452,7 @@
                                         {{ p.cta_label }} <i class="fa-solid fa-arrow-right ms-2 small" aria-hidden="true"></i>
                                     </a>
                                     {% if item.url %}
-                                    <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-accent project-visit-btn">
+                                    <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-accent project-visit-btn">
                                         {{ p.visit_label }} <i class="fa-solid fa-arrow-up-right-from-square ms-2 small" aria-hidden="true"></i>
                                     </a>
                                     {% endif %}
@@ -328,18 +481,22 @@
                 </div>
                 {% endfor %}
 
-                <!-- Compact Other Projects Row (Unity + Next Zone) -->
+                <!-- Compact Other Projects Row (ZŠ Vitae + Unity + Next Zone) -->
                 <h3 class="subsection-heading mb-4">
                     <i class="fa-solid fa-cubes me-2" aria-hidden="true"></i>{{ page.projects.other_subtitle }}
                 </h3>
                 <div class="row g-4">
                     {% for item in projects.other %}
                     {% set p = item[lang] %}
-                    <div class="col-lg-6">
+                    <div class="{{ 'col-12' if item.logo else 'col-lg-6' }}">
                         <div class="card h-100 compact-project-card">
                             <div class="card-body p-4">
-                                <div class="d-flex flex-column flex-sm-row gap-3 align-items-start h-100">
-                                    {% if item.image %}
+                                <div class="d-flex flex-column flex-sm-row gap-3 align-items-start align-items-sm-center h-100">
+                                    {% if item.logo %}
+                                    <div class="compact-project-logo-box flex-shrink-0">
+                                        <img src="{{ static_asset(item.logo) }}" width="160" height="78" alt="Škola Vitae" class="compact-project-logo" loading="lazy" decoding="async">
+                                    </div>
+                                    {% elif item.image %}
                                     <img src="{{ static_asset(item.image) }}" width="135" height="90" alt="{{ p.title }}" class="compact-project-thumb flex-shrink-0" loading="lazy" decoding="async">
                                     {% else %}
                                     <div class="compact-project-icon flex-shrink-0" aria-hidden="true">
@@ -392,17 +549,17 @@
                 <h2 class="text-center">{{ page.about.title }}</h2>
 
                 <!-- Bio Card -->
-                <div class="card mx-auto shadow-sm mb-4" style="max-width: 920px;">
+                <div class="card shadow-sm mb-4">
                     <div class="card-body p-4 p-md-5">
-                        <p class="fs-5 text-center mb-0" style="line-height: 1.8;">
+                        <p class="fs-5 text-center mx-auto mb-0" style="max-width: 72ch; line-height: 1.8;">
                             {{ page.about.description }}
                         </p>
                     </div>
                 </div>
 
                 <!-- Credentials / Certificates Row -->
-                <div class="mx-auto mb-4" style="max-width: 920px;">
-                    <div class="row g-3">
+                <div class="mb-4">
+                    <div class="row g-3 g-lg-4">
                         {% for cred in page.about.credentials %}
                         <div class="col-md-4">
                             <div class="card h-100 credential-card">
@@ -418,7 +575,7 @@
                 </div>
 
                 <!-- Small Brand & Logo Variants Strip -->
-                <div id="brand" class="card mx-auto shadow-sm brand-compact-card" style="max-width: 920px;">
+                <div id="brand" class="card shadow-sm brand-compact-card">
                     <div class="card-body p-4">
                         <div class="row g-4 align-items-center">
                             <div class="col-lg-5">
@@ -452,16 +609,38 @@
             <!-- Contact Section -->
             <section id="contact" class="mb-5 py-4">
                 <h2 class="text-center">{{ page.contact.title }}</h2>
+
+                <!-- Floating Socials Strip under Heading -->
+                <div class="contact-socials-wrap text-center mb-4">
+                    <div class="contact-socials-dock shadow-sm" role="navigation" aria-label="{{ page.contact.social_title }}">
+                        <a href="https://www.linkedin.com/in/alfonswalker/" target="_blank" rel="noopener noreferrer" class="social-pill text-decoration-none" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in" style="color: #0ea5e9;" aria-hidden="true"></i>
+                            <span>LinkedIn</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square social-pill-ext" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://github.com/spitfire7033" target="_blank" rel="noopener noreferrer" class="social-pill text-decoration-none" aria-label="GitHub">
+                            <i class="fa-brands fa-github" style="color: var(--github-icon-color);" aria-hidden="true"></i>
+                            <span>GitHub</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square social-pill-ext" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.instagram.com/alfons_walk/" target="_blank" rel="noopener noreferrer" class="social-pill text-decoration-none" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram" style="color: #E1306C;" aria-hidden="true"></i>
+                            <span>Instagram</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square social-pill-ext" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
                 <div class="card contact-card mx-auto shadow-lg">
                     <div class="card-body">
-                        <p class="lead text-center mb-5">
+                        <p class="lead text-center mb-4">
                             {{ page.contact.intro | safe }}
                         </p>
 
                         <form id="contactForm"
                               action="https://formspree.io/f/mdkqdadj"
                               method="POST"
-                              class="mb-5"
+                              class="mt-2"
                               data-sending="{{ page.contact.sending }}"
                               data-success="{{ page.contact.success }}"
                               data-error="{{ page.contact.error }}"
@@ -482,32 +661,11 @@
                                 <textarea id="contactMessage" name="message" class="form-control form-control-lg" rows="6" placeholder="{{ page.contact.message_placeholder }}" required></textarea>
                             </div>
                             <div class="text-center">
-                                <button type="submit" class="btn btn-primary btn-lg contact-submit py-3 mt-3">
+                                <button type="submit" class="btn btn-primary btn-lg contact-submit py-3 mt-2">
                                     <span>{{ page.contact.submit }}</span> <i class="fa-solid fa-paper-plane ms-2" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </form>
-
-                        <hr class="my-5 border-secondary">
-
-                        <h3 class="text-center fs-5 mb-4">{{ page.contact.social_title }}</h3>
-                        <div class="d-flex justify-content-center gap-4">
-                            <a href="https://www.linkedin.com/in/alfonswalker/" target="_blank" rel="noopener noreferrer" class="text-decoration-none" aria-label="LinkedIn">
-                                <div class="social-icon d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; filter: none !important;">
-                                    <i class="fa-brands fa-linkedin-in fs-2 text-info" aria-hidden="true"></i>
-                                </div>
-                            </a>
-                            <a href="https://github.com/spitfire7033" target="_blank" rel="noopener noreferrer" class="text-decoration-none" aria-label="GitHub">
-                                <div class="social-icon d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; filter: none !important;">
-                                    <i class="fa-brands fa-github fs-2" style="color: var(--github-icon-color);" aria-hidden="true"></i>
-                                </div>
-                            </a>
-                            <a href="https://www.instagram.com/alfons_walk/" target="_blank" rel="noopener noreferrer" class="text-decoration-none" aria-label="Instagram">
-                                <div class="social-icon d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; filter: none !important;">
-                                    <i class="fa-brands fa-instagram fs-2" style="color: #E1306C;" aria-hidden="true"></i>
-                                </div>
-                            </a>
-                        </div>
                     </div>
                 </div>
             </section>

@@ -10,6 +10,7 @@ PROJECTS = {
             "image": "assets/img/katerina-frydryskova.jpg",
             "image_width": 1024,
             "image_height": 510,
+            "preview_bg": "#F8F7F5",
             "icon": "fa-solid fa-leaf",
             "palette": ["#C17B5C", "#F6EFE9", "#8A5A44", "#3B3735"],
             "cs": {
@@ -53,16 +54,17 @@ PROJECTS = {
         },
         {
             "slug": "stachova",
-            "status": "preview",
+            "status": "live",
             "domain": "janastach.cz",
-            "url": None,
+            "url": "https://janastach.cz",
             "image": "assets/img/jana-stachova.jpg",
             "image_width": 1024,
             "image_height": 576,
+            "preview_bg": "#F6F3EC",
             "icon": "fa-solid fa-camera-retro",
             "palette": ["#F6F2EC", "#1E1D1B", "#9A846E", "#6E675F"],
             "cs": {
-                "status_label": "Před spuštěním",
+                "status_label": "Dokončeno",
                 "eyebrow": "Fotografie • Portfolio • Praha",
                 "title": "Jana Stachová – Fotografie",
                 "description": (
@@ -78,9 +80,10 @@ PROJECTS = {
                 "palette_label": "Barevná paleta",
                 "tags": ["Portfolio", "Editorial design", "Galerie", "Lightbox"],
                 "cta_label": "Chci podobný web",
+                "visit_label": "Navštívit web",
             },
             "en": {
-                "status_label": "Pre-launch",
+                "status_label": "Live",
                 "eyebrow": "Photography • Portfolio • Prague",
                 "title": "Jana Stachová – Photography",
                 "description": (
@@ -96,6 +99,7 @@ PROJECTS = {
                 "palette_label": "Colour palette",
                 "tags": ["Portfolio", "Editorial Design", "Gallery", "Lightbox"],
                 "cta_label": "Request a Similar Site",
+                "visit_label": "Visit Website",
             },
         },
         {
@@ -123,6 +127,44 @@ PROJECTS = {
         },
     ],
     "other": [
+        {
+            "slug": "zs-vitae",
+            "icon": "fa-solid fa-chalkboard-user",
+            "image": None,
+            "logo": "assets/img/zs-vitae-logo.svg",
+            "cs": {
+                "badge": "Workshopy & Vzdělávání • ZŠ Vitae",
+                "title": "Lektor workshopů pro studenty na ZŠ Vitae",
+                "description": (
+                    "Vedu praktické IT, AI a technologické workshopy pro žáky základní školy Vitae v Praze – "
+                    "srozumitelnou a interaktivní formou předávám zkušenosti s moderními technologiemi a digitální bezpečností."
+                ),
+                "links": [
+                    {
+                        "label": "Web školy (skolavitae.cz)",
+                        "url": "https://www.skolavitae.cz",
+                        "icon": "fa-solid fa-arrow-up-right-from-square",
+                        "primary": False,
+                    },
+                ],
+            },
+            "en": {
+                "badge": "Workshops & Education • ZŠ Vitae",
+                "title": "Student Workshop Instructor at ZŠ Vitae",
+                "description": (
+                    "I lead hands-on IT, AI, and technology workshops for students at ZŠ Vitae in Prague – "
+                    "teaching practical digital skills and safe tech habits in an engaging, approachable way."
+                ),
+                "links": [
+                    {
+                        "label": "School Website (skolavitae.cz)",
+                        "url": "https://www.skolavitae.cz",
+                        "icon": "fa-solid fa-arrow-up-right-from-square",
+                        "primary": False,
+                    },
+                ],
+            },
+        },
         {
             "slug": "unity-f1",
             "icon": "fa-solid fa-flag-checkered",
@@ -239,17 +281,17 @@ PAGES = {
         "theme_to_dark_aria": "Přepnout na tmavý režim",
         "theme_to_light_aria": "Přepnout na světlý režim",
         "meta": {
-            "title": "Alfons Walker – Tvorba webových stránek a aplikací na míru",
+            "title": "Alfons Walker – Tvorba webů, IT & AI konzultace",
             "description": (
-                "Alfons Walker – nezávislý vývojář. Tvořím moderní, rychlé a bezpečné webové stránky "
-                "a webové aplikace na míru pro firmy i jednotlivce."
+                "Alfons Walker – nezávislý vývojář a IT & AI konzultant. Tvořím moderní, rychlé a bezpečné webové stránky, "
+                "aplikace na míru a poskytuji praktické IT & AI poradenství."
             ),
-            "og_title": "Alfons Walker – Weby a aplikace na míru",
+            "og_title": "Alfons Walker – Weby na míru, IT & AI konzultace",
             "og_description": (
-                "Moderní webové stránky, software na míru a důraz na kybernetickou bezpečnost. "
+                "Moderní webové stránky, software na míru, IT & AI poradenství a důraz na kybernetickou bezpečnost. "
                 "Prohlédněte si vybrané projekty a ozvěte se pro nezávaznou konzultaci."
             ),
-            "og_image_alt": "Alfons Walker - Independent Web Developer (Python, Flask, Cybersecurity)",
+            "og_image_alt": "Alfons Walker - Independent Web Developer & IT/AI Consultant",
         },
         "nav": {
             "skip": "Přeskočit na hlavní obsah",
@@ -263,10 +305,10 @@ PAGES = {
             "contact": "Kontakt",
         },
         "hero": {
-            "subtitle": "Weby na míru • Webové aplikace • Kybernetická bezpečnost",
+            "subtitle": "Weby na míru • IT & AI konzultace • Kybernetická bezpečnost",
             "lead": (
-                "Navrhuji a vyvíjím moderní, rychlé a bezpečné webové stránky "
-                "pro podnikatele, firmy i ambiciózní projekty."
+                "Navrhuji a vyvíjím moderní, rychlé a bezpečné webové stránky pro podnikatele i firmy "
+                "– a pomáhám jim s IT, praktickým využitím AI i digitální bezpečností."
             ),
             "cta_primary": "Nezávazná poptávka",
             "cta_secondary": "Ukázky práce",
@@ -301,6 +343,19 @@ PAGES = {
                     ],
                 },
                 {
+                    "icon": "fa-solid fa-microchip",
+                    "title": "IT & AI konzultace",
+                    "description": (
+                        "Praktické technologické a AI poradenství – pomohu vám vybrat vhodné nástroje, "
+                        "smysluplně zapojit AI do každodenní práce a zjednodušit IT."
+                    ),
+                    "points": [
+                        "Výběr nástrojů, softwaru a technického řešení",
+                        "Praktické využití AI a automatizace procesů",
+                        "Srozumitelné poradenství bez zbytečného žargonu",
+                    ],
+                },
+                {
                     "icon": "fa-solid fa-shield-halved",
                     "title": "Spuštění, zabezpečení & péče o web",
                     "description": (
@@ -318,7 +373,7 @@ PAGES = {
         "projects": {
             "title": "Vybrané projekty",
             "client_subtitle": "Klientské weby a realizace",
-            "other_subtitle": "Další technické a organizační projekty",
+            "other_subtitle": "Workshopy, technické a organizační projekty",
         },
         "process": {
             "title": "Jak probíhá spolupráce",
@@ -348,10 +403,10 @@ PAGES = {
         "about": {
             "title": "O mně",
             "description": (
-                "Jsem nezávislý vývojář se zaměřením na moderní webové stránky, zakázkový software "
-                "a kybernetickou bezpečnost. Ke každému projektu přistupuji s důrazem na bezpečnou architekturu, "
-                "vysoký výkon a čistý kód. Studuji obor Kybernetická bezpečnost na Smíchovské střední průmyslové škole (SSPŠ) – "
-                "spolehlivost a bezpečnost pro mě nejsou jen doplněk, ale základ každého webu, který pro klienty stavím."
+                "Jsem nezávislý vývojář a IT & AI konzultant se zaměřením na moderní webové stránky, zakázkový software "
+                "a kybernetickou bezpečnost. Studuji Kybernetickou bezpečnost na Smíchovské střední průmyslové škole (SSPŠ) "
+                "a své zkušenosti předávám dál také na praktických workshopech pro studenty na ZŠ Vitae. "
+                "Spolehlivost, srozumitelnost a bezpečnost pro mě nejsou jen doplněk, ale základ každého projektu."
             ),
             "credentials_title": "Certifikáty & odbornost",
             "credentials": [
@@ -411,17 +466,17 @@ PAGES = {
         "theme_to_dark_aria": "Switch to dark mode",
         "theme_to_light_aria": "Switch to light mode",
         "meta": {
-            "title": "Alfons Walker – Custom Websites & Web Development",
+            "title": "Alfons Walker – Custom Websites, IT & AI Consulting",
             "description": (
-                "Alfons Walker – independent web developer. I build modern, fast, and secure custom websites "
-                "and web applications for businesses and professionals."
+                "Alfons Walker – independent web developer and IT & AI consultant. I build modern, fast, and secure custom websites, "
+                "web applications, and provide practical IT & AI advisory."
             ),
-            "og_title": "Alfons Walker – Custom Websites & Software",
+            "og_title": "Alfons Walker – Custom Websites, IT & AI Consulting",
             "og_description": (
-                "Modern websites, custom software, and security-first engineering. "
+                "Modern websites, custom software, IT & AI consulting, and security-first engineering. "
                 "Explore selected client work and get in touch for a consultation."
             ),
-            "og_image_alt": "Alfons Walker - Independent Web Developer (Python, Flask, Cybersecurity)",
+            "og_image_alt": "Alfons Walker - Independent Web Developer & IT/AI Consultant",
         },
         "nav": {
             "skip": "Skip to main content",
@@ -435,10 +490,10 @@ PAGES = {
             "contact": "Contact",
         },
         "hero": {
-            "subtitle": "Custom Websites • Web Applications • Cybersecurity",
+            "subtitle": "Custom Websites • IT & AI Consulting • Cybersecurity",
             "lead": (
-                "I design and build modern, fast, and secure websites "
-                "for businesses, independent professionals, and ambitious projects."
+                "I design and build modern, fast, and secure websites for businesses and professionals "
+                "– and advise on practical IT, AI adoption, and digital security."
             ),
             "cta_primary": "Start a Project",
             "cta_secondary": "Selected Work",
@@ -473,6 +528,19 @@ PAGES = {
                     ],
                 },
                 {
+                    "icon": "fa-solid fa-microchip",
+                    "title": "IT & AI Consulting",
+                    "description": (
+                        "Practical technology and AI advisory – helping businesses and individuals choose "
+                        "the right tools, adopt AI in daily work, and simplify their IT setup."
+                    ),
+                    "points": [
+                        "Technology, software, and architecture guidance",
+                        "Practical AI adoption and workflow automation",
+                        "Clear, jargon-free technical consulting",
+                    ],
+                },
+                {
                     "icon": "fa-solid fa-shield-halved",
                     "title": "Launch, Security & Ongoing Care",
                     "description": (
@@ -490,7 +558,7 @@ PAGES = {
         "projects": {
             "title": "Selected Work",
             "client_subtitle": "Client Websites & Case Studies",
-            "other_subtitle": "Other Technical & Event Projects",
+            "other_subtitle": "Workshops, Technical & Event Projects",
         },
         "process": {
             "title": "How We Work Together",
@@ -520,10 +588,10 @@ PAGES = {
         "about": {
             "title": "About Me",
             "description": (
-                "I am an independent developer focused on modern websites, custom web applications, "
-                "and cybersecurity. I approach every project with an emphasis on secure architecture, "
-                "high performance, and clean code. I study Cybersecurity at Smíchov Secondary Technical School (SSPŠ) – "
-                "reliability and security aren't an afterthought for me, they are the foundation of every site I build for clients."
+                "I am an independent web developer and IT & AI consultant focused on modern websites, custom web applications, "
+                "and cybersecurity. I study Cybersecurity at Smíchov Secondary Technical School (SSPŠ) and also lead hands-on "
+                "technology workshops for students at ZŠ Vitae. Reliability, clarity, and security aren't an afterthought for me "
+                "– they are the foundation of every project I build."
             ),
             "credentials_title": "Certificates & Background",
             "credentials": [

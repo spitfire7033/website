@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 184" width="380" height="184" role="img" aria-label="Škola Vitae">
+  <!-- Shaded Seed-of-Life trefoil & horizontal petals -->
+  <g fill="#B8C0CC" fill-opacity="0.48">
+    <!-- Bottom vertical vesica -->
+    <path d="M 92 92 A 38 38 0 0 1 92 157.82 A 38 38 0 0 1 92 92 Z" />
+    <!-- Upper-left vesica -->
+    <path d="M 92 92 A 38 38 0 0 1 35 59.09 A 38 38 0 0 1 92 92 Z" />
+    <!-- Upper-right vesica -->
+    <path d="M 92 92 A 38 38 0 0 1 149 59.09 A 38 38 0 0 1 92 92 Z" />
+    <!-- Left horizontal inner petal -->
+    <path d="M 92 92 A 38 38 0 0 1 54 92 A 38 38 0 0 1 92 92 Z" />
+    <!-- Right horizontal inner petal -->
+    <path d="M 92 92 A 38 38 0 0 1 130 92 A 38 38 0 0 1 92 92 Z" />
+  </g>
+
+  <!-- 7-circle Seed of Life strokes -->
+  <g fill="none" stroke="#182032" stroke-width="2.6">
+    <circle cx="92" cy="92" r="38" />
+    <circle cx="130" cy="92" r="38" />
+    <circle cx="111" cy="124.91" r="38" />
+    <circle cx="73" cy="124.91" r="38" />
+    <circle cx="54" cy="92" r="38" />
+    <circle cx="73" cy="59.09" r="38" />
+    <circle cx="111" cy="59.09" r="38" />
+  </g>
+
+  <!-- Wordmark matching Škola Vitae stacked lowercase typography -->
+  <g fill="#182032" font-family="'Outfit', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-weight="700" letter-spacing="-0.02em">
+    <text x="192" y="88" font-size="54">škola</text>
+    <text x="192" y="138" font-size="54">vitae</text>
+  </g>
+</svg>
