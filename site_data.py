@@ -16,7 +16,7 @@ PROJECTS = {
             "cs": {
                 "status_label": "Dokončeno",
                 "eyebrow": "Terapie • Zdraví • Wellbeing",
-                "title": "katerinafrydryskova.cz",
+                "title": "Kateřina Frydryšková – Terapie",
                 "description": (
                     "Web pro Mgr. Kateřinu Frydryškovou – terapeutku vztahu k jídlu, tělu a sobě. "
                     "Klidný vizuální styl s teplou terakotovou paletou, přehlednou prezentací služeb, "
@@ -35,7 +35,7 @@ PROJECTS = {
             "en": {
                 "status_label": "Live",
                 "eyebrow": "Therapy • Health • Wellbeing",
-                "title": "katerinafrydryskova.cz",
+                "title": "Kateřina Frydryšková – Therapy",
                 "description": (
                     "Website for Mgr. Kateřina Frydryšková – a therapist specializing in the relationship with food, "
                     "body, and self. A calm visual style with a warm terracotta palette, clear service presentation, "
@@ -166,55 +166,6 @@ PROJECTS = {
             },
         },
         {
-            "slug": "unity-f1",
-            "icon": "fa-solid fa-flag-checkered",
-            "image": None,
-            "cs": {
-                "badge": "Unity • C# • 3D Simulace",
-                "title": "Závodní simulátor Formule 1 v Unity",
-                "description": (
-                    "Vlastní 3D závodní hra vytvořená v herním enginu Unity s důrazem na jízdní fyziku, "
-                    "telemetrii a návrh herní logiky."
-                ),
-                "links": [
-                    {
-                        "label": "Dokumentace",
-                        "url": "https://drive.google.com/file/d/1n6aJ8EHBr3lagVISdy7HgCGqKWx5FObn/view?usp=sharing",
-                        "icon": "fa-solid fa-file-lines",
-                        "primary": True,
-                    },
-                    {
-                        "label": "Hrát hru (itch.io)",
-                        "url": "https://spitfire7033.itch.io/simultor-formule-1-v-unity",
-                        "icon": "fa-solid fa-gamepad",
-                        "primary": False,
-                    },
-                ],
-            },
-            "en": {
-                "badge": "Unity • C# • 3D Simulation",
-                "title": "Formula 1 Racing Simulator in Unity",
-                "description": (
-                    "Custom 3D racing game built in the Unity engine with a focus on driving physics, "
-                    "telemetry, and game systems architecture."
-                ),
-                "links": [
-                    {
-                        "label": "Documentation",
-                        "url": "https://drive.google.com/file/d/1n6aJ8EHBr3lagVISdy7HgCGqKWx5FObn/view?usp=sharing",
-                        "icon": "fa-solid fa-file-lines",
-                        "primary": True,
-                    },
-                    {
-                        "label": "Play Game (itch.io)",
-                        "url": "https://spitfire7033.itch.io/simultor-formule-1-v-unity",
-                        "icon": "fa-solid fa-gamepad",
-                        "primary": False,
-                    },
-                ],
-            },
-        },
-        {
             "slug": "next-zone",
             "icon": "fa-solid fa-users-gear",
             "image": "assets/img/IMG_20260419_215743_241_web.jpg",
@@ -239,6 +190,53 @@ PROJECTS = {
         },
     ],
 }
+
+
+TESTIMONIALS = [
+    {
+        "slug": "stachova",
+        "author": "Jana Stachová",
+        "initials": "JS",
+        "date_iso": "2026-12-03",
+        "project_domain": "janastach.cz",
+        "project_url": "https://janastach.cz",
+        "palette": ["#F6F2EC", "#1E1D1B", "#9A846E", "#6E675F"],
+        "cs": {
+            "role": "Fotografka • Praha",
+            "date": "Prosinec 2026",
+            "project_label": "Web janastach.cz",
+            "paragraphs": [
+                (
+                    "Spolupráce pro mne byla od začátku až do konce vynikající. Naprosto jasná komunikace, "
+                    "kdykoliv jsem si nebyla jistá technickými věcmi ohledně fungování webu, bylo mi vše "
+                    "jasně a stručně vysvětleno."
+                ),
+                (
+                    "Hodnotím jak velký cit pro grafiku a detail, tak rychlost zpracování. "
+                    "Byl to pro mne již třetí web za dobu mého fungování v profesi."
+                ),
+            ],
+            "closing": "Tuto spolupráci hodnotím jako jednoznačně nejlepší! Mohu jen doporučit!",
+        },
+        "en": {
+            "role": "Photographer • Prague",
+            "date": "December 2026",
+            "project_label": "Website janastach.cz",
+            "paragraphs": [
+                (
+                    "Working together was outstanding from start to finish. Communication was completely clear, "
+                    "and whenever I was unsure about technical aspects of how the website works, everything was "
+                    "explained clearly and concisely."
+                ),
+                (
+                    "I really appreciate both the strong eye for design and detail and the speed of execution. "
+                    "This was already my third website over the course of my career."
+                ),
+            ],
+            "closing": "I rate this collaboration as by far the best! I can only recommend it!",
+        },
+    },
+]
 
 
 LOGO_VARIANTS = [
@@ -280,6 +278,12 @@ PAGES = {
         "theme_light_label": "Světlý",
         "theme_to_dark_aria": "Přepnout na tmavý režim",
         "theme_to_light_aria": "Přepnout na světlý režim",
+        "banner_3d": {
+            "aria_label": "Oznámení o novém 3D designu",
+            "badge": "3D Preview",
+            "text": "Vyzkoušejte nový interaktivní 3D design tohoto webu",
+            "cta": "Otestovat 3D verzi",
+        },
         "meta": {
             "title": "Alfons Walker – Tvorba webů, IT & AI konzultace",
             "description": (
@@ -314,6 +318,7 @@ PAGES = {
             "cta_secondary": "Ukázky práce",
         },
         "services": {
+            "kicker": "01 · Služby",
             "title": "Co pro vás mohu vytvořit",
             "cards": [
                 {
@@ -324,9 +329,9 @@ PAGES = {
                         "na mobilu i počítači a přivádějí nové zákazníky."
                     ),
                     "points": [
-                        "Design na míru pro mobil i počítač",
-                        "Rychlé načítání a dobrá dohledatelnost",
-                        "Přehledná prezentace vašich služeb",
+                        "Design na míru",
+                        "Mobil & desktop",
+                        "Rychlost & SEO",
                     ],
                 },
                 {
@@ -337,9 +342,9 @@ PAGES = {
                         "až po automatizaci, která vám ušetří práci."
                     ),
                     "points": [
-                        "Formuláře, kalkulačky a interaktivní prvky",
-                        "Vícejazyčné weby (čeština, angličtina i další)",
-                        "Automatizace a napojení na vaše nástroje",
+                        "Formuláře & rezervace",
+                        "Vícejazyčnost",
+                        "Automatizace",
                     ],
                 },
                 {
@@ -350,9 +355,9 @@ PAGES = {
                         "smysluplně zapojit AI do každodenní práce a zjednodušit IT."
                     ),
                     "points": [
-                        "Výběr nástrojů, softwaru a technického řešení",
-                        "Praktické využití AI a automatizace procesů",
-                        "Srozumitelné poradenství bez zbytečného žargonu",
+                        "Výběr nástrojů",
+                        "AI v praxi",
+                        "Bez žargonu",
                     ],
                 },
                 {
@@ -363,19 +368,23 @@ PAGES = {
                         "a průběžné úpravy obsahu."
                     ),
                     "points": [
-                        "Nastavení domény a spolehlivý provoz",
-                        "Důkladné zabezpečení a ochrana proti spamu",
-                        "Dlouhodobá správa a úpravy podle potřeby",
+                        "Doména & provoz",
+                        "Bezpečnost & antispam",
+                        "Dlouhodobá správa",
                     ],
                 },
             ],
         },
         "projects": {
+            "kicker": "02 · Portfolio",
             "title": "Vybrané projekty",
             "client_subtitle": "Klientské weby a realizace",
-            "other_subtitle": "Workshopy, technické a organizační projekty",
+            "testimonials_subtitle": "Reference klientů",
+            "testimonial_badge": "Ověřená reference",
+            "other_subtitle": "Workshopy a organizační projekty",
         },
         "process": {
+            "kicker": "03 · Spolupráce",
             "title": "Jak probíhá spolupráce",
             "steps": [
                 {
@@ -401,7 +410,14 @@ PAGES = {
             ],
         },
         "about": {
+            "kicker": "04 · O mně",
             "title": "O mně",
+            "facts": [
+                {"icon": "fa-solid fa-location-dot", "text": "Praha & online"},
+                {"icon": "fa-solid fa-shield-halved", "text": "SSPŠ · Kyberbezpečnost"},
+                {"icon": "fa-solid fa-chalkboard-user", "text": "ZŠ Vitae · Workshopy"},
+                {"icon": "fa-solid fa-language", "text": "Čeština & Angličtina (B2)"},
+            ],
             "description": (
                 "Jsem nezávislý vývojář a IT & AI konzultant se zaměřením na moderní webové stránky, zakázkový software "
                 "a kybernetickou bezpečnost. Studuji Kybernetickou bezpečnost na Smíchovské střední průmyslové škole (SSPŠ) "
@@ -445,6 +461,8 @@ PAGES = {
             "message": "Zpráva",
             "message_placeholder": "S čím vám mohu pomoci?",
             "submit": "Odeslat zprávu",
+            "response_note": "Obvykle odpovídám do 24 hodin • Nezávazná konzultace zdarma",
+            "kicker": "05 · Kontakt",
             "sending": "Odesílám…",
             "success": "Zpráva byla úspěšně odeslána! Brzy se vám ozvu.",
             "error": "Něco se pokazilo. Zkuste to prosím znovu.",
@@ -465,6 +483,12 @@ PAGES = {
         "theme_light_label": "Light",
         "theme_to_dark_aria": "Switch to dark mode",
         "theme_to_light_aria": "Switch to light mode",
+        "banner_3d": {
+            "aria_label": "New 3D design announcement",
+            "badge": "3D Preview",
+            "text": "Test out the new interactive 3D design of this website",
+            "cta": "Try 3D Design",
+        },
         "meta": {
             "title": "Alfons Walker – Custom Websites, IT & AI Consulting",
             "description": (
@@ -499,6 +523,7 @@ PAGES = {
             "cta_secondary": "Selected Work",
         },
         "services": {
+            "kicker": "01 · Services",
             "title": "What I Can Build for You",
             "cards": [
                 {
@@ -509,9 +534,9 @@ PAGES = {
                         "on phones and desktops and help win new clients."
                     ),
                     "points": [
-                        "Custom design for mobile and desktop",
-                        "Fast loading and search-friendly structure",
-                        "Clear presentation of your services",
+                        "Custom design",
+                        "Mobile & desktop",
+                        "Speed & SEO",
                     ],
                 },
                 {
@@ -522,9 +547,9 @@ PAGES = {
                         "to automation that saves you time."
                     ),
                     "points": [
-                        "Custom forms, calculators, and interactive tools",
-                        "Multilingual websites (Czech, English & more)",
-                        "Automation and integration with your workflow",
+                        "Forms & booking",
+                        "Multilingual",
+                        "Automation",
                     ],
                 },
                 {
@@ -535,9 +560,9 @@ PAGES = {
                         "the right tools, adopt AI in daily work, and simplify their IT setup."
                     ),
                     "points": [
-                        "Technology, software, and architecture guidance",
-                        "Practical AI adoption and workflow automation",
-                        "Clear, jargon-free technical consulting",
+                        "Tool selection",
+                        "Practical AI",
+                        "Jargon-free",
                     ],
                 },
                 {
@@ -548,19 +573,23 @@ PAGES = {
                         "secure and updated over time."
                     ),
                     "points": [
-                        "Domain setup and reliable hosting",
-                        "Strong security and spam protection",
-                        "Ongoing maintenance and content updates",
+                        "Domain & hosting",
+                        "Security & anti-spam",
+                        "Ongoing care",
                     ],
                 },
             ],
         },
         "projects": {
+            "kicker": "02 · Portfolio",
             "title": "Selected Work",
             "client_subtitle": "Client Websites & Case Studies",
-            "other_subtitle": "Workshops, Technical & Event Projects",
+            "testimonials_subtitle": "Client Testimonials",
+            "testimonial_badge": "Verified Client Review",
+            "other_subtitle": "Workshops & Event Projects",
         },
         "process": {
+            "kicker": "03 · Process",
             "title": "How We Work Together",
             "steps": [
                 {
@@ -586,7 +615,14 @@ PAGES = {
             ],
         },
         "about": {
+            "kicker": "04 · About",
             "title": "About Me",
+            "facts": [
+                {"icon": "fa-solid fa-location-dot", "text": "Prague & remote"},
+                {"icon": "fa-solid fa-shield-halved", "text": "SSPŠ · Cybersecurity"},
+                {"icon": "fa-solid fa-chalkboard-user", "text": "ZŠ Vitae · Workshops"},
+                {"icon": "fa-solid fa-language", "text": "Czech & English (B2)"},
+            ],
             "description": (
                 "I am an independent web developer and IT & AI consultant focused on modern websites, custom web applications, "
                 "and cybersecurity. I study Cybersecurity at Smíchov Secondary Technical School (SSPŠ) and also lead hands-on "
@@ -630,6 +666,8 @@ PAGES = {
             "message": "Message",
             "message_placeholder": "How can I help with your project?",
             "submit": "Send Message",
+            "response_note": "Usually replies within 24 hours • Free initial consultation",
+            "kicker": "05 · Contact",
             "sending": "Sending…",
             "success": "Message sent successfully! I'll get back to you soon.",
             "error": "Something went wrong. Please try again.",

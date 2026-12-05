@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D verze ve vývoji – Alfons Walker</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#F1F5F9">
+    <link rel="icon" type="image/png" href="{{ static_asset('assets/img/brand/logo-mark.png') }}">
+    <script>
+        (() => {
+            try {
+                if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark-preload');
+            } catch (_) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ static_asset('css/style.css') }}">
+    <style>
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+        .wip-stage {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: var(--surface);
+            border-bottom: 1px solid var(--line);
+            overflow: hidden;
+        }
+        .wip-inner {
+            position: relative;
+            z-index: 2;
+            padding-top: clamp(48px, 6vw, 84px);
+            padding-bottom: clamp(48px, 6vw, 84px);
+        }
+        .wip-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .wip-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.15rem, 4.4vw, 3.7rem);
+            font-weight: 800;
+            line-height: 1.04;
+            letter-spacing: -0.042em;
+            color: var(--ink);
+            max-width: 17ch;
+            margin-bottom: 20px;
+        }
+        .wip-lead {
+            font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+            line-height: 1.68;
+            color: var(--ink-muted);
+            max-width: 50ch;
+            margin-bottom: 32px;
+        }
+        .wip-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .wip-foot {
+            margin-top: 0;
+            padding: 20px 0;
+        }
+        @media (max-width: 768px) {
+            .wip-actions .action-btn { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="topNav" class="top-nav">
+        <div class="site-wrap top-nav-inner">
+            <a href="/" class="top-brand" data-home-link aria-label="Alfons Walker">
+                <img src="{{ static_asset('assets/img/brand/logo-horizontal.png') }}" width="1645" height="612" alt="Alfons Walker">
+            </a>
+
+            <div class="top-actions">
+                <button type="button" id="wipLangBtn" class="ctrl-btn" aria-label="Switch language">EN</button>
+                <button type="button" id="wipThemeBtn" class="ctrl-btn ctrl-btn--icon" aria-label="Přepnout motiv">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main class="wip-stage">
+        <img src="{{ static_asset('assets/img/brand/logo-mark.png') }}" width="792" height="886" alt="" class="hero-watermark" aria-hidden="true">
+        <div class="site-wrap wip-inner">
+            <div class="wip-kicker mono">
+                <i class="fa-solid fa-cube" aria-hidden="true"></i>
+                <span data-i18n="kicker">3D verze · Ve vývoji</span>
+            </div>
+
+            <h1 class="wip-title" data-i18n="title">Na 3D verzi se právě pracuje.</h1>
+
+            <p class="wip-lead" data-i18n="lead">
+                Interaktivní 3D verze portfolia prochází přepracováním, aby odpovídala stejnému standardu jako hlavní web. Mezitím si můžete prohlédnout kompletní portfolio na hlavní stránce.
+            </p>
+
+            <div class="wip-actions">
+                <a href="/" class="action-btn" data-home-link>
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span data-i18n="back">Zpět na hlavní web</span>
+                </a>
+                <a href="/#contact" class="action-btn action-btn--ghost" data-contact-link>
+                    <span data-i18n="contact">Kontakt</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <div class="site-wrap">
+        <footer class="site-footer mono wip-foot">
+            <span>&copy; <span id="currentYear">2026</span> Alfons Walker</span>
+            <span>Praha · alfonswalker.com</span>
+        </footer>
+    </div>
+
+    <script>
+        (() => {
+            const copy = {
+                cs: {
+                    pageTitle: '3D verze ve vývoji – Alfons Walker',
+                    kicker: '3D verze · Ve vývoji',
+                    title: 'Na 3D verzi se právě pracuje.',
+                    lead: 'Interaktivní 3D verze portfolia prochází přepracováním, aby odpovídala stejnému standardu jako hlavní web. Mezitím si můžete prohlédnout kompletní portfolio na hlavní stránce.',
+                    back: 'Zpět na hlavní web',
+                    contact: 'Kontakt',
+                    switchBtn: 'EN',
+                    home: '/',
+                    contactHref: '/#contact',
+                },
+                en: {
+                    pageTitle: '3D Version in Progress – Alfons Walker',
+                    kicker: '3D Version · Work in Progress',
+                    title: 'The 3D version is currently being worked on.',
+                    lead: 'The interactive 3D portfolio is being reworked to match the quality of the main site. In the meantime, you can explore the full portfolio on the main page.',
+                    back: 'Back to Main Site',
+                    contact: 'Contact',
+                    switchBtn: 'CS',
+                    home: '/en',
+                    contactHref: '/en#contact',
+                },
+            };
+
+            const readPref = (k, fb) => { try { return localStorage.getItem(k) || fb; } catch (_) { return fb; } };
+            const savePref = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+
+            let lang = readPref('aw-lang', '') === 'en' ? 'en' : 'cs';
+            let theme = readPref('theme', 'light') === 'dark' ? 'dark' : 'light';
+
+            const applyLang = (l) => {
+                lang = l;
+                const t = copy[l];
+                document.documentElement.lang = l;
+                document.title = t.pageTitle;
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.dataset.i18n;
+                    if (t[key]) el.textContent = t[key];
+                });
+                document.querySelectorAll('[data-home-link]').forEach(a => { a.href = t.home; });
+                document.querySelectorAll('[data-contact-link]').forEach(a => { a.href = t.contactHref; });
+                const btn = document.getElementById('wipLangBtn');
+                if (btn) btn.textContent = t.switchBtn;
+                savePref('aw-lang', l);
+            };
+
+            const applyTheme = (mode) => {
+                theme = mode;
+                const isDark = mode === 'dark';
+                document.body.classList.toggle('dark-mode', isDark);
+                document.documentElement.classList.remove('dark-preload');
+                document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+                const meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.content = isDark ? '#090D16' : '#F1F5F9';
+                const icon = document.querySelector('#wipThemeBtn i');
+                if (icon) icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+                savePref('theme', mode);
+            };
+
+            const yr = document.getElementById('currentYear');
+            if (yr) yr.textContent = new Date().getFullYear();
+
+            applyLang(lang);
+            applyTheme(theme);
+
+            document.getElementById('wipLangBtn')?.addEventListener('click', () => {
+                applyLang(lang === 'cs' ? 'en' : 'cs');
+            });
+            document.getElementById('wipThemeBtn')?.addEventListener('click', () => {
+                applyTheme(theme === 'dark' ? 'light' : 'dark');
+            });
+        })();
+    </script>
+</body>
+
+</html>

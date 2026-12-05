@@ -1,10 +1,11 @@
+import os
 from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 
-from flask import Flask, Response, redirect, render_template, url_for
+from flask import Flask, Response, redirect, render_template, send_from_directory, url_for
 
-from site_data import LOGO_VARIANTS, PAGES, PROJECTS
+from site_data import LOGO_VARIANTS, PAGES, PROJECTS, TESTIMONIALS
 
 app = Flask(__name__)
 
@@ -46,6 +47,7 @@ def render_portfolio(lang):
         page=page,
         lang=lang,
         projects=PROJECTS,
+        testimonials=TESTIMONIALS,
         logo_variants=LOGO_VARIANTS,
     )
 
@@ -67,7 +69,21 @@ def index_en_slash():
 
 @app.route('/logo-manual')
 def logo_manual():
-    return redirect(url_for('index') + '#brand', code=301)
+    return redirect(url_for('index') + '#about', code=301)
+
+
+@app.route('/3d')
+def design_3d():
+    is_gae = os.environ.get('GAE_ENV', '').startswith('standard')
+    has_3d_build = (Path(app.static_folder) / '3d').is_dir()
+    if is_gae or not has_3d_build:
+        return render_template('3d_wip.html')
+    return send_from_directory(Path(app.root_path) / 'templates', '3d.html')
+
+
+@app.route('/3d/')
+def design_3d_slash():
+    return redirect(url_for('design_3d'), code=301)
 
 
 @app.route('/robots.txt')

@@ -7,4 +7,6 @@ __pycache__/
 pyrefly.toml
 static/old_site/
 templates/old_*
+frontend-3d/node_modules/
+mockups/
 
